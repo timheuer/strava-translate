@@ -1,0 +1,1 @@
+Redirecting to https://app.unpkg.com/franc-min@6.2.0

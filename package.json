@@ -1,0 +1,29 @@
+{
+  "name": "strava-activity-translator",
+  "version": "1.0.0",
+  "description": "Browser extension to translate Strava activity titles and descriptions",
+  "scripts": {
+    "build": "node esbuild.cjs",
+    "build:dev": "node esbuild.cjs --dev",
+    "build:watch": "node esbuild.cjs --watch --dev",
+    "build:prod": "node esbuild.cjs --minify",
+    "clean": "rimraf dist",
+    "package": "npm run build:prod && npm run package:zip",
+    "package:zip": "cd dist && tar -a -c -f ../strava-activity-translator-v1.0.0.zip *",
+    "prepare": "npm run build",
+    "validate": "node scripts/validate-build.js"
+  },
+  "dependencies": {
+    "trigram-utils": "^2.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10",
+    "franc-min": "^6.2.0",
+    "iso-639-3-to-1": "^1.0.0",
+    "typescript": "^5.9.3"
+  },
+  "type": "module",
+  "keywords": ["chrome-extension", "strava", "translation", "language"],
+  "author": "Strava Activity Translator",
+  "license": "MIT"
+}

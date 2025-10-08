@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Strava Activity Translator Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="header-icon">🌐</div>
+      <div class="header-content">
+        <h1>Strava Translator</h1>
+        <p>Translate activity titles and descriptions</p>
+      </div>
+    </div>
+
+    <!-- Main Settings -->
+    <div class="popup-content">
+      <!-- Enable/Disable Toggle -->
+      <div class="setting-group">
+        <label class="toggle-label">
+          <input type="checkbox" id="enableExtension" class="toggle-input">
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Enable Translation</span>
+        </label>
+      </div>
+
+      <!-- Target Language Selection -->
+      <div class="setting-group">
+        <label for="targetLanguage" class="setting-label">
+          Translate to:
+        </label>
+        <select id="targetLanguage" class="language-select">
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="it">Italian</option>
+          <option value="pt">Portuguese</option>
+          <option value="nl">Dutch</option>
+          <option value="ru">Russian</option>
+          <option value="ja">Japanese</option>
+          <option value="ko">Korean</option>
+          <option value="zh">Chinese</option>
+          <option value="ar">Arabic</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- Status Message -->
+    <div class="status-message" id="statusMessage" style="display: none;">
+      <span class="status-icon">✓</span>
+      <span class="status-text">Settings saved!</span>
+    </div>
+
+    <!-- Footer -->
+    <div class="popup-footer">
+      <button id="saveButton" class="btn btn-primary">Save Settings</button>
+      <button id="resetButton" class="btn btn-secondary">Reset to Default</button>
+    </div>
+
+    <!-- Extension Status -->
+    <div class="extension-status" id="extensionStatus">
+      <div class="status-indicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span class="status-label" id="statusLabel">Checking status...</span>
+      </div>
+      <small class="status-details" id="statusDetails"></small>
+    </div>
+
+    <!-- About Section -->
+    <div class="popup-about">
+      <details>
+        <summary>About & Help</summary>
+        <div class="about-content">
+          <h3>How to Use:</h3>
+          <ol>
+            <li>Visit any Strava activity page</li>
+            <li>Look for translation buttons (🌐) next to activity titles and descriptions</li>
+            <li>Click the button to translate text to your preferred language</li>
+            <li>Click again to toggle back to original text</li>
+          </ol>
+          
+          <h3>Supported Pages:</h3>
+          <ul>
+            <li>Activity feed</li>
+            <li>Individual activity pages</li>
+            <li>Profile activity lists</li>
+          </ul>
+
+          <h3>Supported Languages:</h3>
+          <p>Automatic detection of: French, German, Spanish, Italian, Portuguese, Dutch, Swedish, Norwegian, Danish, Finnish, and many more.</p>
+          
+          <h3>Translation Services:</h3>
+          <p>Uses MyMemory API with LibreTranslate fallback for reliable translation quality.</p>
+          
+          <p class="version-info">
+            Version 1.0.0 • Enhanced with Franc-min language detection<br>
+            <a href="https://github.com/yourusername/strava-translate" target="_blank">View on GitHub</a>
+          </p>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

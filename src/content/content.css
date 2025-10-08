@@ -1,0 +1,470 @@
+/* Strava Activity Translator - Content Script Styles */
+
+/* Translation button base styles - Clean Icon-Only Design */
+.strava-translate-btn {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #fc4c02 0%, #ff6b35 100%);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10000;
+  opacity: 0.8;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(252, 76, 2, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  user-select: none;
+}
+
+.strava-translate-btn:hover {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(252, 76, 2, 0.3), 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10001;
+  background: linear-gradient(135deg, #ff6b35 0%, #fc4c02 100%);
+}
+
+.strava-translate-btn:active {
+  transform: translateY(-1px) scale(1.0);
+  transition: all 0.1s ease;
+}
+
+.strava-translate-btn:focus {
+  outline: 2px solid #ff6b35;
+  outline-offset: 2px;
+}
+
+/* Show button on parent element hover with smooth animation */
+.entry-title:hover .strava-translate-btn,
+.activity-name:hover .strava-translate-btn,
+.activity-description:hover .strava-translate-btn {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* Keep button visible when hovering over it */
+.strava-translate-btn:hover,
+.strava-translate-btn:focus {
+  opacity: 1 !important;
+}
+
+/* Disabled state */
+.strava-translate-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  pointer-events: none;
+}
+
+/* Enhanced state-specific styling for new state machine */
+.strava-translate-btn.state-original {
+  background: linear-gradient(135deg, #fc4c02 0%, #ff6b35 100%);
+}
+
+.strava-translate-btn.state-translating {
+  background: linear-gradient(135deg, #ffa500 0%, #ffb84d 100%);
+  cursor: wait;
+  opacity: 0.9;
+  animation: pulse 2s infinite;
+}
+
+.strava-translate-btn.state-translating .translate-icon {
+  animation: spin 1s linear infinite;
+}
+
+.strava-translate-btn.state-translated {
+  background: linear-gradient(135deg, #28a745 0%, #34ce57 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.strava-translate-btn.state-translated:hover {
+  background: linear-gradient(135deg, #34ce57 0%, #28a745 100%);
+}
+
+.strava-translate-btn.state-restoring {
+  background: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+  cursor: wait;
+  opacity: 0.8;
+  animation: fadeInOut 1.5s infinite;
+}
+
+.strava-translate-btn.state-error {
+  background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Legacy compatibility */
+.strava-translate-btn.state-translate {
+  background: linear-gradient(135deg, #fc4c02 0%, #ff6b35 100%);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.6; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+
+/* Icon styles */
+.translate-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.translate-text {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* Translation state text indicators */
+.strava-translated-text {
+  position: relative;
+  font-style: italic;
+  color: #fc4c02;
+  opacity: 0.95;
+  transition: all 0.3s ease;
+}
+
+.strava-translated-text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  background: #fc4c02;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.strava-translating-text {
+  opacity: 0.7;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.strava-translating-text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  background: #ffa500;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: pulse 1.5s infinite;
+}
+
+.strava-restoring-text {
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.strava-error-text {
+  color: #d32f2f;
+  position: relative;
+}
+
+.strava-error-text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -8px;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  background: #d32f2f;
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+/* Ensure button doesn't break layout */
+*:has(.strava-translate-btn) {
+  position: relative;
+}
+
+/* Responsive design for compact buttons */
+@media (max-width: 768px) {
+  .strava-translate-btn {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+  }
+  
+  .translate-svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .translate-tooltip {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .strava-translate-btn {
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+  }
+  
+  .translate-svg {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .translate-tooltip {
+    display: none; /* Hide tooltips on very small screens */
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .strava-translate-btn {
+    border: 2px solid white;
+    font-weight: bold;
+    background: #fc4c02 !important;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .strava-translate-btn {
+    transition: none;
+  }
+  
+  .strava-translate-btn.animate-in {
+    animation: none;
+  }
+  
+  .translate-svg,
+  .strava-translate-btn:hover .translate-svg {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Hide text on very small buttons */
+@media (max-width: 480px) {
+  .translate-text {
+    display: none;
+  }
+  
+  .strava-translate-btn {
+    padding: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    justify-content: center;
+  }
+}
+
+/* Integration with Strava's design system */
+/* Try to match Strava's button styling when possible */
+.strava-translate-btn {
+  /* Use Strava's font stack if available */
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Special positioning for different Strava layouts */
+/* Activity detail page - main title */
+.activity-name .strava-translate-btn,
+h1.activity-name + .strava-translate-btn {
+  position: absolute;
+  top: -5px;
+  right: -70px;
+}
+
+/* Feed entries */
+.feed-entry .strava-translate-btn,
+.entry-title .strava-translate-btn {
+  position: absolute;
+  top: 2px;
+  right: -60px;
+}
+
+/* Profile activity list */
+.training-activity-row .strava-translate-btn {
+  position: absolute;
+  top: 5px;
+  right: -65px;
+}
+
+/* Activity summary container */
+.activity-summary-container .strava-translate-btn {
+  position: absolute;
+  top: 0;
+  right: -75px;
+}
+
+/* Athlete name titles */
+.athlete-name .strava-translate-btn {
+  position: relative;
+  display: inline-block;
+  margin-left: 8px;
+  top: -2px;
+}
+
+/* Compact mode adjustments */
+.compact .strava-translate-btn {
+  padding: 2px 4px;
+  font-size: 10px;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .strava-translate-btn {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+  }
+  
+  .strava-translate-btn:hover {
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+  
+  .translate-tooltip {
+    background: rgba(40, 40, 40, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .strava-translated-text {
+    background: linear-gradient(90deg, transparent 0%, rgba(40, 167, 69, 0.1) 50%, transparent 100%);
+    border-left-color: #34ce57;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .strava-translate-btn {
+    border: 2px solid white;
+    font-weight: bold;
+  }
+}
+
+/* Focus styles for accessibility */
+.strava-translate-btn:focus {
+  outline: 2px solid #005fcc;
+  outline-offset: 2px;
+}
+
+/* Ensure button doesn't interfere with Strava's layout */
+.strava-translate-btn {
+  pointer-events: auto;
+}
+
+/* Modern entrance animation */
+@keyframes slideInFade {
+  from {
+    opacity: 0;
+    transform: translateX(8px) scale(0.9);
+  }
+  to {
+    opacity: 0.85;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.strava-translate-btn.animate-in {
+  animation: slideInFade 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* SVG icon styling for compact design */
+.translate-svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.strava-translate-btn:hover .translate-svg {
+  transform: scale(1.15);
+}
+
+.translate-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tooltip styling for compact buttons */
+.translate-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.strava-translate-btn:hover .translate-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+/* Force show tooltip for temporary messages */
+.translate-tooltip.show-message {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(-50%) translateY(-2px) !important;
+  z-index: 10002;
+}
+
+/* Loading state improvements - icon only */
+.strava-translate-btn.state-translating {
+  animation: pulse 2s infinite;
+}
+
+/* Success indicator */
+.strava-translated-text {
+  position: relative;
+  background: linear-gradient(90deg, transparent 0%, rgba(40, 167, 69, 0.05) 50%, transparent 100%);
+  border-left: 3px solid #28a745;
+  padding-left: 8px;
+  transition: all 0.3s ease;
+}
+
+.strava-translated-text::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: #28a745;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
